@@ -1,0 +1,339 @@
+/* Gold Car — аренда автомобилей.
+   Концепция «ночная трасса»: тёмный асфальт, свет фар (янтарный акцент), холодный cyan для вторичных деталей. */
+:root{
+  --bg:#0a0e13; --surface:#121921; --surface-2:#18212c; --surface-3:#202b38;
+  --line:#243041; --line-soft:#1a2430;
+  --text:#eef2f6; --text-2:#b8c3cf; --mute:#8592a1;
+  --amber:#ffb547; --amber-deep:#ff9d1f; --amber-soft:rgba(255,181,71,.14);
+  --cyan:#6fdde8; --cyan-soft:rgba(111,221,232,.12);
+  --ok:#4ade80; --ok-soft:rgba(74,222,128,.14);
+  --warn:#fbbf24; --warn-soft:rgba(251,191,36,.14);
+  --bad:#f87171; --bad-soft:rgba(248,113,113,.14);
+  --r-s:10px; --r-m:16px; --r-l:24px;
+  --shadow:0 30px 80px -24px rgba(0,0,0,.7);
+  --f-display:"Unbounded","Segoe UI",Arial,sans-serif;
+  --f-body:"Manrope","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;min-height:100vh;font-family:var(--f-body);font-size:16px;line-height:1.6;color:var(--text);
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(255,181,71,.10),transparent 60%),
+    radial-gradient(700px 500px at -10% 30%,rgba(111,221,232,.07),transparent 60%),
+    var(--bg);
+  background-attachment:fixed}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.15;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--amber);color:#111}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.container{width:min(1200px,calc(100% - 48px));margin:0 auto}
+.narrow{max-width:880px}
+.muted{color:var(--mute)}
+
+/* ---------- Шапка ---------- */
+.site-header{position:sticky;top:0;z-index:30;background:rgba(10,14,19,.72);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line-soft)}
+.nav-wrap{height:72px;display:flex;align-items:center;gap:40px}
+.brand{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-display);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.accent{color:var(--amber)}
+
+/* Пункты меню: таблетки с подсветкой текущей страницы */
+.main-nav{display:flex;gap:4px;flex:1;padding:4px;border:1px solid var(--line-soft);border-radius:999px;background:rgba(18,25,33,.6);width:fit-content}
+.nav-pill{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);transition:color .2s,background .2s}
+.nav-pill:hover{color:var(--text);background:var(--surface-2)}
+.nav-pill.is-active{color:var(--text);background:var(--surface-3);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Правая часть шапки */
+.nav-actions{display:flex;align-items:center;gap:10px}
+.logout-form{margin:0}
+.site-header .btn{padding:9px 18px;font-size:14px;line-height:1.2}
+
+/* Профиль: аватар с именем вместо текстовой ссылки */
+.user-chip{display:inline-flex;align-items:center;gap:10px;height:40px;padding:3px 14px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:700;transition:border-color .2s,background .2s}
+.user-chip:hover{border-color:var(--text-2);background:var(--surface-2)}
+.user-chip.is-active{border-color:rgba(255,181,71,.45)}
+.user-chip-avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--amber-deep));color:#14100a;font-family:var(--f-display);font-size:13px;font-weight:700}
+.user-chip-name{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- Кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border:1px solid transparent;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--amber);color:#14100a;box-shadow:0 8px 28px -10px rgba(255,181,71,.7)}
+.btn-primary:hover{background:#ffc46b;box-shadow:0 14px 36px -10px rgba(255,181,71,.85);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-outline:hover{border-color:var(--text-2);background:var(--surface-2)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--text-2);background:var(--surface-2)}
+.btn-admin{color:var(--cyan);background:var(--cyan-soft);border-color:rgba(111,221,232,.3)}
+.btn-admin:hover{border-color:var(--cyan);background:rgba(111,221,232,.2)}
+.btn-danger{background:var(--bad-soft);color:var(--bad);border-color:rgba(248,113,113,.3)}
+.btn-danger:hover{background:var(--bad);color:#1a0808}
+.btn-large{padding:15px 26px;font-size:16px}
+.btn.small{padding:7px 14px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.full{width:100%}
+.text-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--amber);transition:gap .2s}
+.text-link:hover{gap:10px}
+.text-link.light{color:var(--text)}
+
+.flash-wrap{padding-top:18px}
+.flash{background:var(--ok-soft);border:1px solid rgba(74,222,128,.25);color:var(--ok);border-radius:var(--r-s);padding:12px 16px;margin-bottom:8px;font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 88px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,72px);font-weight:700;letter-spacing:-.035em;line-height:1.02;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero-copy>p,.lead{max-width:560px;color:var(--text-2);font-size:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--cyan)}
+.eyebrow:before{content:"";width:22px;height:2px;border-radius:2px;background:var(--cyan)}
+.search-bar{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:8px;align-items:end;margin-top:34px;padding:10px;background:rgba(18,25,33,.8);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.search-bar .input-wrap{padding:0 12px}
+.search-bar input{border:0;background:transparent;padding:8px 0;border-radius:0}
+.search-bar input:focus{box-shadow:none}
+.search-bar .btn{height:52px;padding:0 26px}
+.trust-row{list-style:none;display:flex;flex-wrap:wrap;gap:10px 24px;margin:28px 0 0;padding:0;color:var(--text-2);font-size:14px;font-weight:600}
+.trust-row li{display:inline-flex;align-items:center;gap:8px}
+.trust-row li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+
+.hero-card{position:relative;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+
+.live-card{display:flex;flex-direction:column}
+.hero-photo{aspect-ratio:16/10;background:var(--surface-3);overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.live-body{display:flex;flex-direction:column;gap:22px;padding:26px 30px 30px}
+.live-head{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--text-2)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+.live-stats{display:grid}
+.live-stat{display:flex;flex-direction:column;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.live-stat:first-child{padding-top:0}
+.live-stat:last-child{border-bottom:0}
+.live-stat strong{font-family:var(--f-display);font-size:32px;font-weight:600;letter-spacing:-.02em;color:var(--text);line-height:1.2}
+.live-stat:first-child strong{color:var(--amber)}
+.live-stat span{color:var(--mute);font-size:14px;font-weight:600;margin-top:6px}
+
+/* ---------- Секции ---------- */
+.section{padding:96px 0}
+.section-dark{background:linear-gradient(180deg,transparent,rgba(18,25,33,.6) 30%,rgba(18,25,33,.6) 70%,transparent)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:44px}
+.section-head h2,.panel-head h2{font-size:clamp(28px,3.6vw,44px);font-weight:600;margin-top:12px}
+.section-head>p{color:var(--mute);max-width:380px;font-size:16px}
+.section-head .text-link{white-space:nowrap}
+
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:32px 30px;overflow:hidden;transition:border-color .3s,transform .3s}
+.feature:hover{border-color:rgba(255,181,71,.35);transform:translateY(-3px)}
+.feature-num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--amber-soft);color:var(--amber);font-family:var(--f-display);font-size:16px;font-weight:600;margin-bottom:26px}
+.feature h3{font-size:19px;margin-bottom:10px;font-family:var(--f-body);font-weight:800;letter-spacing:-.01em}
+.feature p{color:var(--mute);font-size:15px}
+
+/* ---------- Карточки автомобилей ---------- */
+.cars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.car-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.car-card:hover{transform:translateY(-4px);border-color:rgba(255,181,71,.4);box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
+.car-art{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 90% at 50% 0%,var(--surface-3),var(--surface-2));display:grid;place-items:center;overflow:hidden}
+.car-photo,.detail-photo{width:100%;height:100%;object-fit:cover}
+.car-card:hover .car-photo{transform:scale(1.04);transition:transform .6s}
+.car-photo{transition:transform .6s}
+.badge{position:absolute;top:14px;left:14px;z-index:2;background:rgba(10,14,19,.7);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--ok)}
+.badge:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:middle}
+.car-card-body{display:flex;flex-direction:column;gap:16px;padding:22px;flex:1}
+.car-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.car-brand{display:block;color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.car-title-row h3,.detail-title h1{font-family:var(--f-body);font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.price{text-align:right;white-space:nowrap}
+.price strong{font-family:var(--f-display);font-size:22px;font-weight:600;color:var(--amber)}
+.price span{display:block;color:var(--mute);font-size:12px;font-weight:600}
+.price.big strong{font-size:36px}
+.car-meta{display:flex;flex-wrap:wrap;gap:6px}
+.car-meta span{font-size:13px;font-weight:600;color:var(--text-2);background:var(--surface-2);border:1px solid var(--line-soft);padding:4px 10px;border-radius:999px}
+.car-card .btn{margin-top:auto}
+
+/* Заглушка машины, если нет фото */
+.car-visual{position:relative;width:74%;height:46%}
+.car-visual.large,.car-visual.detail{width:68%;height:52%}
+.car-body{position:absolute;inset:32% 0 14% 0;background:linear-gradient(180deg,#3a4758,#1d2632);border-radius:44px 60px 16px 16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12)}
+.car-body:before{content:"";position:absolute;left:19%;right:17%;top:-52%;height:58%;background:linear-gradient(180deg,#46536a,#2a3444);border-radius:56px 44px 0 0;transform:skewX(-10deg)}
+.window{position:absolute;top:-34%;height:36%;width:21%;background:linear-gradient(180deg,#9fd8e0,#4a7d88);border-radius:10px 10px 0 0;z-index:1}
+.window.one{left:28%}.window.two{left:52%}
+.car-body:after{content:"";position:absolute;right:-3%;top:44%;width:7%;height:12%;background:var(--amber);border-radius:4px;box-shadow:0 0 22px 6px rgba(255,181,71,.55)}
+.wheel{position:absolute;bottom:0;width:22%;aspect-ratio:1;background:#0b0f14;border:6px solid #56657a;border-radius:50%;z-index:2}
+.wheel-left{left:12%}.wheel-right{right:12%}
+
+/* ---------- Каталог ---------- */
+.catalog-head{padding:64px 0 40px;border-bottom:1px solid var(--line-soft)}
+.catalog-head h1,.booking-layout h1,.auth-card h1,.profile-card h1{font-size:clamp(32px,4.6vw,54px);font-weight:700;letter-spacing:-.03em;margin:14px 0 12px}
+.catalog-head p{color:var(--mute);font-size:17px}
+.catalog-section{padding-top:40px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:18px;margin-bottom:36px}
+.filters .filter-btn{height:48px}
+.input-wrap{display:flex;flex-direction:column;gap:8px;min-width:0}
+.input-wrap.wide{grid-column:1/-1}
+label{font-size:13px;font-weight:700;color:var(--text-2)}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface-2);transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#5d6976}
+input:focus,select:focus,textarea:focus{border-color:var(--amber);outline:none;box-shadow:0 0 0 4px var(--amber-soft)}
+input[type=checkbox]{width:auto;accent-color:var(--amber)}
+input[type=date]{color-scheme:dark}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.empty-state{grid-column:1/-1;text-align:center;padding:64px 24px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-l)}
+.empty-state h3{font-size:20px;font-family:var(--f-body);font-weight:800;margin-bottom:8px}
+.empty-state p{color:var(--mute);margin-bottom:18px}
+.dark-empty{background:transparent}
+
+/* ---------- Страница автомобиля ---------- */
+.detail-section{padding-top:48px}
+.detail-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+.detail-art{position:relative;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,var(--surface-3),var(--surface));aspect-ratio:4/3;display:grid;place-items:center}
+.detail-title{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin:10px 0 18px}
+.detail-title h1{font-family:var(--f-display);font-size:clamp(30px,4vw,48px);font-weight:700;letter-spacing:-.03em}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;margin:28px 0}
+.spec-grid>div{padding:16px 18px;background:var(--surface)}
+.spec-grid span{display:block;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.spec-grid strong{font-weight:700;font-size:16px}
+.gallery,.gallery-admin{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+.gallery img,.gallery-admin img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-s);border:1px solid var(--line)}
+.gallery-admin{grid-template-columns:repeat(3,1fr)}
+.gallery-admin form{margin-top:8px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.panel-head.standalone{margin:10px 0 24px}
+.rating{display:inline-block;margin-left:10px;padding:3px 12px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-family:var(--f-body);font-size:15px;font-weight:700;vertical-align:middle}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:22px;display:flex;flex-direction:column;gap:10px}
+.review-card p{color:var(--text-2)}
+
+/* ---------- Формы, вход, бронирование ---------- */
+.auth-section{padding:72px 0 96px}
+.auth-card,.form-card,.profile-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:36px;box-shadow:var(--shadow)}
+.auth-card{max-width:480px;margin:0 auto}
+.auth-card .muted{margin-bottom:24px}
+.site-form{display:flex;flex-direction:column;gap:18px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-error,.field-error,.errorlist{color:var(--bad);font-size:14px;font-weight:600;list-style:none;margin:0;padding:0}
+.form-error{background:var(--bad-soft);border-radius:var(--r-s);padding:12px 14px}
+.switch-text{margin-top:22px;color:var(--mute);text-align:center}
+.switch-text a,.back-link{color:var(--amber);font-weight:700}
+.back-link{display:inline-block;margin-top:6px;text-align:center}
+.booking-layout{display:grid;gap:28px;grid-template-columns:1fr}
+.booking-layout h1{margin-top:12px}
+.summary-line{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-soft);color:var(--text-2)}
+.summary-line strong{color:var(--text)}
+.price-preview{display:flex;justify-content:space-between;align-items:center;padding:20px;border-radius:var(--r-m);background:var(--amber-soft);border:1px solid rgba(255,181,71,.3)}
+.price-preview span{font-weight:700;color:var(--text-2)}
+.price-preview strong{font-family:var(--f-display);font-size:22px;color:var(--amber)}
+
+/* ---------- Мои бронирования ---------- */
+.booking-list{display:grid;gap:14px}
+.booking-card{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:22px 26px;transition:border-color .2s}
+.booking-card:hover{border-color:#34445a}
+.booking-card h2{font-family:var(--f-body);font-size:22px;font-weight:800;margin:4px 0 6px}
+.booking-card p{color:var(--mute);font-size:15px}
+.booking-meta{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.inline-form{display:inline;margin:0}
+
+/* ---------- Статусы ---------- */
+.status-pill,.payment-pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--ok-soft);color:var(--ok)}
+.status-new{background:var(--cyan-soft);color:var(--cyan)}
+.status-confirmed{background:var(--ok-soft);color:var(--ok)}
+.status-completed{background:var(--surface-3);color:var(--text-2)}
+.status-cancelled{background:var(--bad-soft);color:var(--bad)}
+.payment-pill{background:var(--warn-soft);color:var(--warn)}
+
+/* ---------- Профиль ---------- */
+.profile-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:start}
+.avatar{display:grid;place-items:center;width:76px;height:76px;margin:12px 0 18px;border-radius:20px;background:linear-gradient(135deg,var(--amber),var(--amber-deep));color:#14100a;font-family:var(--f-display);font-size:30px;font-weight:700}
+.role-badge{display:inline-block;margin-top:14px;padding:4px 14px;border-radius:999px;background:var(--cyan-soft);color:var(--cyan);font-size:12px;font-weight:700}
+.role-badge.user-role{background:var(--surface-3);color:var(--text-2)}
+.profile-card h2{font-family:var(--f-body);font-size:20px;font-weight:800;margin-bottom:12px}
+.profile-action{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line-soft);font-weight:600;transition:color .2s,padding .2s}
+.profile-action:hover{color:var(--amber);padding-left:6px}
+.admin-action{color:var(--amber)}
+
+/* ---------- Панель управления ---------- */
+.admin-head{padding-bottom:36px}
+.admin-section{padding-top:36px}
+.admin-nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:32px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;width:fit-content;max-width:100%}
+.admin-nav a{padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mute);transition:color .2s,background .2s}
+.admin-nav a:hover{color:var(--text)}
+.admin-nav a.active{background:var(--amber);color:#14100a}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:32px}
+.stat-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:20px;overflow:hidden}
+.stat-card:before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--amber),transparent)}
+.stat-card span{display:block;color:var(--mute);font-size:13px;font-weight:700}
+.stat-card strong{display:block;font-family:var(--f-display);font-size:26px;font-weight:600;margin:8px 0 2px}
+.stat-card small{color:var(--mute);font-size:13px}
+.admin-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:26px}
+.admin-panel h2{font-size:22px;font-family:var(--f-body);font-weight:800}
+.admin-form-layout{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start}
+.admin-search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.admin-search input{width:auto;flex:1;min-width:200px}
+.filter-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filter-tabs a{padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;color:var(--text-2);transition:border-color .2s}
+.filter-tabs a:hover{border-color:var(--text-2)}
+.filter-tabs a.active{background:var(--amber);border-color:var(--amber);color:#14100a}
+.table-wrap{overflow-x:auto;border-radius:var(--r-s)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:14px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:var(--surface-2)}
+.table-empty{text-align:center;color:var(--mute);padding:32px}
+.admin-car-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.admin-car-card{display:grid;grid-template-columns:160px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.admin-car-image{background:var(--surface-3);display:grid;place-items:center;font-size:34px}
+.admin-car-image img{width:100%;height:100%;object-fit:cover}
+.admin-car-content{padding:18px;display:flex;flex-direction:column;gap:10px}
+.admin-car-content p{color:var(--mute);font-size:14px}
+.admin-car-title{display:flex;justify-content:space-between;gap:10px}
+.admin-car-title h3{font-family:var(--f-body);font-size:18px;font-weight:800}
+.admin-car-title strong{color:var(--amber);font-family:var(--f-display);font-weight:600}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.admin-actions form{margin:0}
+
+/* ---------- Подвал ---------- */
+.site-footer{margin-top:40px;background:var(--surface);border-top:1px solid var(--line);padding:56px 0 0}
+.site-footer .brand{color:var(--text)}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;padding-bottom:40px}
+.footer-grid>div{display:flex;flex-direction:column;gap:10px;color:var(--text-2)}
+.footer-grid>div>p{max-width:320px;margin-top:6px}
+.footer-grid a{transition:color .2s}
+.footer-grid a:hover{color:var(--amber)}
+.footer-title{color:var(--text);font-weight:800;font-size:14px;margin-bottom:4px}
+.footer-bottom{border-top:1px solid var(--line-soft);padding:20px 0;font-size:13px;color:var(--mute)}
+
+/* ---------- Адаптив ---------- */
+@media(max-width:1000px){
+  .hero-grid,.detail-grid,.admin-form-layout,.profile-grid{grid-template-columns:1fr}
+  .hero-card{max-width:620px}
+  .cars-grid,.feature-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}
+  .filters{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .admin-car-grid{grid-template-columns:1fr}
+  .search-bar{grid-template-columns:1fr 1fr;border-radius:var(--r-m)}
+  .search-bar .btn{grid-column:1/-1;height:52px}
+  .main-nav{display:none}
+}
+@media(max-width:640px){
+  .container{width:calc(100% - 32px)}
+  .nav-wrap{height:64px}
+  .user-chip-name{display:none}
+  .user-chip{padding:3px}
+  .section{padding:64px 0}
+  .section-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .cars-grid,.feature-grid,.reviews-grid,.form-row,.form-grid,.filters,.search-bar,.footer-grid,.stats-grid{grid-template-columns:1fr}
+  .search-bar .btn{grid-column:auto}
+  .spec-grid{grid-template-columns:repeat(2,1fr)}
+  .admin-car-card{grid-template-columns:1fr}
+  .admin-car-image{height:160px}
+  .booking-meta{align-items:flex-start}
+  .auth-card,.form-card,.profile-card{padding:26px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Вспомогательные слоты для шаблонов */
+.catalog-grid{margin-top:0}
+.detail-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.admin-form{display:flex;flex-direction:column;gap:22px}

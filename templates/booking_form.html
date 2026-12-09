@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Бронирование — Gold Car{% endblock %}
+{% block content %}
+<section class="section auth-section"><div class="container narrow">
+<div class="booking-layout">
+    <div><span class="eyebrow">Бронирование</span><h1>Забронировать {{ car.brand }} {{ car.model }}</h1><p class="lead">Укажите период аренды. Итоговая сумма будет рассчитана автоматически.</p></div>
+    <div class="form-card">
+        <div class="summary-line"><span>Автомобиль</span><strong>{{ car.brand }} {{ car.model }}</strong></div>
+        <div class="summary-line"><span>Тариф</span><strong>{{ car.price_per_day|floatformat:0 }} ₸/день</strong></div>
+        <form method="post" class="site-form">{% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="form-row"><div class="input-wrap"><label for="id_start_date">Дата начала</label>{{ form.start_date }}{{ form.start_date.errors }}</div><div class="input-wrap"><label for="id_end_date">Дата окончания</label>{{ form.end_date }}{{ form.end_date.errors }}</div></div>
+            <div class="price-preview"><span>Расчётная стоимость</span><strong id="bookingTotal">0 ₸</strong></div><button class="btn btn-primary btn-large full" type="submit">Подтвердить бронирование</button>
+            <a class="back-link" href="{% url 'car_detail' car.pk %}">← Вернуться к автомобилю</a>
+        </form>
+    </div>
+</div></div></section>
+{% endblock %}
+{% block scripts %}<script>
+const price={{ car.price_per_day|floatformat:0 }}; const s=document.getElementById('id_start_date'); const e=document.getElementById('id_end_date'); const out=document.getElementById('bookingTotal');
+function calc(){if(!s.value||!e.value){out.textContent='0 ₸';return;} const a=new Date(s.value),b=new Date(e.value),d=Math.max(1,Math.round((b-a)/86400000)); out.textContent=(price*d).toLocaleString('ru-RU')+' ₸ · '+d+' дн.';} s.addEventListener('change',calc);e.addEventListener('change',calc);calc();
+</script>{% endblock %}

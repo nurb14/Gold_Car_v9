@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Профиль — Gold Car{% endblock %}
+{% block content %}
+<section class="section auth-section">
+<div class="container profile-grid">
+    <div class="profile-card">
+        <span class="eyebrow">Аккаунт</span>
+        <div class="avatar">{{ user.username|first|upper }}</div>
+        <h1>{{ user.username }}</h1>
+        <p class="muted">Ваш аккаунт Gold Car</p>
+        {% if user.is_staff %}<span class="role-badge">Администратор</span>{% else %}<span class="role-badge user-role">Клиент</span>{% endif %}
+    </div>
+    <div class="profile-card">
+        <h2>Мой аккаунт</h2>
+        <a class="profile-action" href="{% url 'booking_list' %}">📅 Мои бронирования <span>→</span></a>
+        <a class="profile-action" href="{% url 'car_list' %}">🚗 Каталог автомобилей <span>→</span></a>
+        {% if user.is_staff %}<a class="profile-action admin-action" href="{% url 'dashboard' %}">⚙️ Управление сайтом <span>→</span></a>{% endif %}
+    </div>
+</div>
+</section>
+{% endblock %}

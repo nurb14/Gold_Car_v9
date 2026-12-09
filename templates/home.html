@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Gold Car — аренда автомобилей в Алматы{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Аренда авто в Алматы</span>
+      <h1>Машина на ваши даты. <em>Без лишних шагов.</em></h1>
+      <p>Выберите город и период, увидите только свободные автомобили и сразу узнаете итоговую стоимость.</p>
+      <form class="search-bar" method="get" action="{% url 'car_list' %}">
+        <div class="input-wrap"><label for="h_city">Город</label><input id="h_city" name="city" value="Алматы" list="cities"><datalist id="cities"><option value="Алматы"><option value="Астана"></datalist></div>
+        <div class="input-wrap"><label for="h_start">Начало</label><input id="h_start" name="start_date" type="date"></div>
+        <div class="input-wrap"><label for="h_end">Конец</label><input id="h_end" name="end_date" type="date"></div>
+        <button class="btn btn-primary" type="submit">Найти авто</button>
+      </form>
+      <ul class="trust-row"><li>Бронь за минуту</li><li>Поддержка 24/7</li><li>Без скрытых платежей</li></ul>
+    </div>
+    <div class="hero-card live-card">
+      <div class="hero-photo">
+        <img src="https://images.pexels.com/photos/5645167/pexels-photo-5645167.jpeg?cs=tinysrgb&dpr=1&w=1200" alt="Белый внедорожник на вечерней дороге" width="1200" height="800" loading="eager" decoding="async">
+      </div>
+      <div class="live-body">
+      <div class="live-head"><span class="live-dot" aria-hidden="true"></span>Сейчас в каталоге</div>
+      <div class="live-stats">
+        <div class="live-stat"><strong>{{ available_count }}</strong><span>автомобилей доступны для бронирования</span></div>
+        <div class="live-stat"><strong>{% if min_price %}от {{ min_price|floatformat:0 }} ₸{% else %}—{% endif %}</strong><span>минимальная цена за день</span></div>
+        <div class="live-stat"><strong>{% if avg_rating %}{{ avg_rating }} / 5{% else %}—{% endif %}</strong><span>средняя оценка клиентов</span></div>
+      </div>
+      <a class="btn btn-primary full" href="{% url 'car_list' %}">Посмотреть каталог</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="benefits">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Как это работает</span><h2>Три шага до руля</h2></div><p>Все этапы в одном окне: от выбора машины до статуса заказа.</p></div>
+    <div class="feature-grid">
+      <article class="feature"><span class="feature-num">01</span><h3>Выберите даты и авто</h3><p>Фильтры по городу, коробке, топливу и цене. В выдаче только машины, свободные на ваш период.</p></article>
+      <article class="feature"><span class="feature-num">02</span><h3>Забронируйте онлайн</h3><p>Войдите, укажите период и подтвердите. Итоговая сумма считается автоматически.</p></article>
+      <article class="feature"><span class="feature-num">03</span><h3>Следите за заказом</h3><p>Статус брони, оплата и отзывы после поездки собраны в личном кабинете.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Популярное</span><h2>Свободно сейчас</h2></div><a class="text-link" href="{% url 'car_list' %}">Весь каталог →</a></div>
+    <div class="cars-grid">
+      {% for car in cars %}{% include "partials/car_card.html" with car=car %}
+      {% empty %}<div class="empty-state"><h3>Каталог пока пуст</h3><p>Автомобили добавляются в разделе «Управление».</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

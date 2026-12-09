@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Вход — Gold Car{% endblock %}
+{% block content %}
+<section class="section auth-section"><div class="container auth-card"><span class="eyebrow">Аккаунт</span><h1>С возвращением</h1><p class="muted">Войдите, чтобы управлять бронированиями.</p>
+<form method="post" class="site-form">{% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-error">Неверный логин или пароль.</div>{% endif %}
+    <div class="input-wrap"><label for="id_username">Логин</label><input id="id_username" name="username" autocomplete="username" required></div>
+    <div class="input-wrap"><label for="id_password">Пароль</label><input id="id_password" name="password" type="password" autocomplete="current-password" required></div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary btn-large full" type="submit">Войти</button>
+</form>
+<p class="switch-text">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p></div></section>
+{% endblock %}

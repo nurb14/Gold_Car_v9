@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Gold Car{% endblock %}
+{% block content %}
+<section class="catalog-head admin-head"><div class="container"><span class="eyebrow">Автомобили</span><h1>{{ title }}</h1><p>Все изменения сохраняются в базе данных сайта.</p></div></section>
+<section class="section admin-section"><div class="container admin-form-layout">
+<div class="admin-panel">
+<form method="post" enctype="multipart/form-data" class="site-form admin-form">
+{% csrf_token %}
+{% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}
+<div class="form-grid">
+{% for field in form %}
+<div class="input-wrap {% if field.name == 'description' %}wide{% endif %}">
+<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+</div>
+{% endfor %}
+</div>
+<button name="action" value="save" class="btn btn-primary btn-large" type="submit">Сохранить автомобиль</button>
+<a class="back-link" href="{% url 'admin_cars' %}">← Вернуться к автомобилям</a>
+</form>
+</div>
+{% if car %}
+<div class="admin-panel">
+<div class="panel-head"><div><span class="eyebrow">Фотогалерея</span><h2>Фотографии</h2></div></div>
+{% if car.gallery.all %}
+<div class="gallery-admin">{% for photo in car.gallery.all %}<div><img src="{{ photo.image.url }}" alt="{{ photo.caption }}"><form method="post" action="{% url 'admin_image_delete' photo.pk %}" onsubmit="return confirm('Удалить фото?');">{% csrf_token %}<button class="btn btn-danger small" type="submit">Удалить</button></form></div>{% endfor %}</div>
+{% endif %}
+<form method="post" enctype="multipart/form-data" class="site-form">{% csrf_token %}{{ image_form.as_p }}<button name="action" value="add_image" class="btn btn-outline" type="submit">＋ Добавить фото</button></form>
+</div>
+{% endif %}
+</div>
+</section>
+{% endblock %}

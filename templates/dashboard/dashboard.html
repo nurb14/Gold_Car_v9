@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Управление — Gold Car{% endblock %}
+{% block content %}
+<section class="catalog-head admin-head"><div class="container"><span class="eyebrow">Панель управления</span><h1>Управление сайтом</h1><p>Вы вошли как {{ user.username }}. Здесь можно управлять автомобилями, заказами и пользователями.</p></div></section>
+<section class="section admin-section"><div class="container">
+<div class="admin-nav">
+    <a class="active" href="{% url 'dashboard' %}">Обзор</a>
+    <a href="{% url 'admin_cars' %}">🚗 Автомобили</a>
+    <a href="{% url 'admin_bookings' %}">📅 Бронирования</a>
+    <a href="{% url 'admin_users' %}">👥 Пользователи</a>
+    <a href="{% url 'profile' %}">Профиль</a>
+</div>
+<div class="stats-grid">
+    <div class="stat-card"><span>Автомобили</span><strong>{{ car_count }}</strong><small>{{ available_count }} доступны</small></div>
+    <div class="stat-card"><span>Бронирования</span><strong>{{ booking_count }}</strong><small>всего заказов</small></div>
+    <div class="stat-card"><span>Пользователи</span><strong>{{ user_count }}</strong><small>зарегистрировано</small></div><div class="stat-card"><span>Выручка</span><strong>{{ revenue|floatformat:0 }} ₸</strong><small>оплаченные заказы</small></div><div class="stat-card"><span>Новые заказы</span><strong>{{ pending_count }}</strong><small>требуют обработки</small></div>
+</div>
+<div class="admin-panel">
+    <div class="panel-head"><div><span class="eyebrow">Последние заказы</span><h2>Бронирования</h2></div><a class="btn btn-primary" href="{% url 'admin_bookings' %}">Все заказы</a></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>Клиент</th><th>Автомобиль</th><th>Период</th><th>Сумма</th><th>Статус</th></tr></thead><tbody>
+    {% for b in recent_bookings %}<tr><td>#{{ b.id }}</td><td>{{ b.user.username }}</td><td>{{ b.car }}</td><td>{{ b.start_date|date:"d.m.Y" }} — {{ b.end_date|date:"d.m.Y" }}</td><td>{{ b.total_price|floatformat:0 }} ₸</td><td><span class="status-pill status-{{ b.status }}">{{ b.get_status_display }}</span></td></tr>
+    {% empty %}<tr><td colspan="6" class="table-empty">Бронирований пока нет.</td></tr>{% endfor %}
+    </tbody></table></div>
+</div>
+</div></section>
+{% endblock %}

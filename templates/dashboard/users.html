@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Клиентская база — Gold Car{% endblock %}
+{% block content %}
+<section class="catalog-head admin-head"><div class="container"><span class="eyebrow">Клиенты</span><h1>Клиентская база</h1><p>Все зарегистрированные пользователи, их активность и количество бронирований.</p></div></section>
+<section class="section admin-section"><div class="container">
+<div class="admin-nav"><a href="{% url 'dashboard' %}">Обзор</a><a href="{% url 'admin_cars' %}">🚗 Автомобили</a><a href="{% url 'admin_bookings' %}">📅 Бронирования</a><a class="active" href="{% url 'admin_users' %}">👥 Клиентская база</a><a href="{% url 'profile' %}">Профиль</a></div>
+<div class="admin-panel" style="margin-bottom:18px;padding:20px"><strong>Всего аккаунтов: {{ total_users }}</strong></div>
+<form method="get" class="admin-search"><input type="search" name="q" value="{{ q }}" placeholder="Поиск: логин, имя или email"><select name="status"><option value="" {% if not status %}selected{% endif %}>Все пользователи</option><option value="active" {% if status == 'active' %}selected{% endif %}>Активные</option><option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Отключённые</option></select><button class="btn btn-primary" type="submit">Найти</button><a class="btn" href="{% url 'admin_users' %}">Сбросить</a></form>
+<div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Логин</th><th>Email</th><th>Регистрация</th><th>Последний вход</th><th>Бронирования</th><th>Роль</th><th>Статус</th></tr></thead><tbody>
+{% for u in users %}<tr><td><strong>{{ u.username }}</strong>{% if u.first_name or u.last_name %}<br><small>{{ u.first_name }} {{ u.last_name }}</small>{% endif %}</td><td>{{ u.email|default:"—" }}</td><td>{{ u.date_joined|date:"d.m.Y H:i" }}</td><td>{% if u.last_login %}{{ u.last_login|date:"d.m.Y H:i" }}{% else %}Ещё не входил{% endif %}</td><td>{{ u.bookings_count }}</td><td>{% if u.is_superuser %}<span class="role-badge">SUPERADMIN</span>{% elif u.is_staff %}<span class="role-badge">Администратор</span>{% else %}<span class="role-badge user-role">КЛИЕНТ</span>{% endif %}</td><td>{% if u.is_active %}<span>Активен</span>{% else %}<span>Отключён</span>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="7">Пользователи не найдены.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<p class="muted" style="margin-top:14px">Пароли пользователей не отображаются и хранятся в базе в хешированном виде.</p>
+</div></section>
+{% endblock %}

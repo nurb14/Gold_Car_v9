@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Автомобили — управление{% endblock %}
+{% block content %}
+<section class="catalog-head admin-head"><div class="container"><span class="eyebrow">Автомобили</span><h1>Автомобили</h1><p>Добавляйте машины, фотографии, цены и характеристики без изменения кода.</p></div></section>
+<section class="section admin-section"><div class="container">
+<div class="admin-nav"><a href="{% url 'dashboard' %}">Обзор</a><a class="active" href="{% url 'admin_cars' %}">🚗 Автомобили</a><a href="{% url 'admin_bookings' %}">📅 Бронирования</a><a href="{% url 'admin_users' %}">👥 Пользователи</a><a href="{% url 'profile' %}">Профиль</a></div>
+<div class="panel-head standalone"><div><h2>Каталог</h2><p class="muted">Всего автомобилей: {{ cars|length }}</p></div><a class="btn btn-primary" href="{% url 'admin_car_create' %}">＋ Добавить автомобиль</a></div>
+<div class="admin-car-grid">
+{% for car in cars %}
+<div class="admin-car-card">
+    <div class="admin-car-image">{% if car.image %}<img src="{{ car.image.url }}" alt="{{ car }}">{% elif car.photo_url %}<img src="{{ car.photo_url }}" alt="{{ car }}">{% else %}<span>🚗</span>{% endif %}</div>
+    <div class="admin-car-content"><div class="admin-car-title"><div><span class="car-brand">{{ car.brand }}</span><h3>{{ car.model }}</h3></div><strong>{{ car.price_per_day|floatformat:0 }} ₸</strong></div>
+    <p>{{ car.year }} • {{ car.get_transmission_display }} • {{ car.get_fuel_display }} • {{ car.seats }} мест</p>
+    <span class="status-pill {% if not car.available %}status-cancelled{% endif %}">{% if car.available %}В наличии{% else %}Недоступен{% endif %}</span>
+    <div class="admin-actions"><a class="btn btn-outline" href="{% url 'admin_car_edit' car.pk %}">Редактировать</a><form method="post" action="{% url 'admin_car_delete' car.pk %}" onsubmit="return confirm('Удалить этот автомобиль?');">{% csrf_token %}<button class="btn btn-danger" type="submit">Удалить</button></form></div></div>
+</div>
+{% empty %}<div class="empty-state"><h3>Автомобилей пока нет</h3><a class="btn btn-primary" href="{% url 'admin_car_create' %}">Добавить первый автомобиль</a></div>{% endfor %}
+</div>
+</div></section>
+{% endblock %}
